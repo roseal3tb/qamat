@@ -11,29 +11,51 @@ import { z } from "zod";
 
 const STATUSES = ["طالب", "حديث تخرج", "متخرج"] as const;
 
-const schema = z.object({
-  name: z.string().trim().min(2, "الاسم الكامل مطلوب"),
-  email: z
-    .string()
-    .trim()
-    .min(1, "البريد الإلكتروني مطلوب")
-    .email("بريد إلكتروني غير صحيح"),
-  nationalId: z
-    .string()
-    .trim()
-    .regex(/^[12]\d{9}$/, "رقم الهوية/الإقامة يجب أن يكون 10 أرقام"),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^(05|5)\d{8}$/, "رقم جوال سعودي غير صحيح (مثال: 05xxxxxxxx)"),
-  major: z.string().trim().min(1, "التخصص مطلوب"),
-  status: z.enum(STATUSES, { message: "اختر حالتك الدراسية" }),
-  commitment: z.boolean().refine((v) => v === true, {
-    message: "يجب الإقرار بالالتزام لإكمال التسجيل",
-  }),
-});
+/* -------------------------------------------------------------------------
+   المخطط — يضيف خانتي الجامعة والخلفية التقنية فقط للبرامج التي فعّلت
+   extraFields في بياناتها (program.extraFields)
+   ------------------------------------------------------------------------- */
+function makeSchema(extra: boolean) {
+  return z.object({
+    name: z.string().trim().min(2, "الاسم الكامل مطلوب"),
+    email: z
+      .string()
+      .trim()
+      .min(1, "البريد الإلكتروني مطلوب")
+      .email("بريد إلكتروني غير صحيح"),
+    nationalId: z
+      .string()
+      .trim()
+      .regex(/^[12]\d{9}$/, "رقم الهوية/الإقامة يجب أن يكون 10 أرقام"),
+    phone: z
+      .string()
+      .trim()
+      .regex(/^(05|5)\d{8}$/, "رقم جوال سعودي غير صحيح (مثال: 05xxxxxxxx)"),
+    university: extra
+      ? z.string().trim().min(2, "اسم الجامعة مطلوب")
+      : z.string().trim().optional(),
+    major: z.string().trim().min(1, "التخصص مطلوب"),
+    status: z.enum(STATUSES, { message: "اختر حالتك الدراسية" }),
+    background: extra
+      ? z.string().trim().min(3, "يرجى ذكر خلفيتك التقنية")
+      : z.string().trim().optional(),
+    commitment: z.boolean().refine((v) => v === true, {
+      message: "يجب الإقرار بالالتزام لإكمال التسجيل",
+    }),
+  });
+}
 
-type FormValues = z.infer<typeof schema>;
+type FormValues = {
+  name: string;
+  email: string;
+  nationalId: string;
+  phone: string;
+  university?: string;
+  major: string;
+  status: (typeof STATUSES)[number];
+  background?: string;
+  commitment: boolean;
+};
 
 /* -------------------------------------------------------------------------
    بطاقة "انتهى التسجيل"
@@ -65,6 +87,7 @@ export function ProgramForm({
 }) {
   const [submitted, setSubmitted] = useState(false);
   const [closed, setClosed] = useState(false);
+  const extra = !!program.extraFields;
 
   const {
     register,
@@ -72,7 +95,8 @@ export function ProgramForm({
     control,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
-    resolver: zodResolver(schema),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    resolver: zodResolver(makeSchema(extra)) as any,
     defaultValues: { commitment: false },
   });
 
@@ -94,8 +118,10 @@ export function ProgramForm({
           email: values.email,
           nationalId: values.nationalId,
           phone: values.phone,
+          university: values.university ?? "",
           major: values.major,
           status: values.status,
+          background: values.background ?? "",
           commitment: values.commitment,
         }),
       });
@@ -140,12 +166,14 @@ export function ProgramForm({
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="mx-auto max-w-3xl">
       {/* البرنامج المختار */}
       <div className="mb-10 flex items-center gap-3 rounded-2xl border border-border bg-white px-5 py-4">
-        <span
-          className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl"
-          style={{ background: program.partnerBg }}
-        >
-          <img src={program.partnerLogo} alt="" className="size-full object-contain" />
-        </span>
+        {program.partnerLogo && (
+          <span
+            className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl"
+            style={{ background: program.partnerBg }}
+          >
+            <img src={program.partnerLogo} alt="" className="size-full object-contain" />
+          </span>
+        )}
         <div className="min-w-0">
           <p className="text-xs text-muted-foreground">البرنامج</p>
           <p className="mt-0.5 truncate text-sm font-semibold sm:text-base">{program.name}</p>
@@ -194,6 +222,16 @@ export function ProgramForm({
             />
           </Field>
 
+          {extra && (
+            <Field label="الجامعة" required error={errors.university?.message}>
+              <Input
+                {...register("university")}
+                className="qamat-dotted-yeh-input h-11 bg-white"
+                placeholder="اسم الجامعة"
+              />
+            </Field>
+          )}
+
           <Field label="التخصص" required error={errors.major?.message}>
             <Input
               {...register("major")}
@@ -237,6 +275,28 @@ export function ProgramForm({
           <p className="mt-1.5 text-xs text-destructive">{errors.status.message}</p>
         )}
       </div>
+
+      {/* الخلفية التقنية — تظهر فقط للبرامج التقنية */}
+      {extra && (
+        <div className="mt-14">
+          <h2 className="text-base font-semibold sm:text-lg">
+            خلفيتك التقنية
+            <RequiredMark />
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            اذكر لنا خبرتك أو اهتمامك بالمجال التقني / الذكاء الاصطناعي
+          </p>
+          <textarea
+            {...register("background")}
+            rows={4}
+            placeholder="مثال: لدي خبرة في بايثون وتعلّم الآلة، أو مهتم بالمجال وأرغب في التعلّم..."
+            className="mt-4 w-full rounded-2xl border border-border bg-white p-4 text-sm leading-relaxed outline-none transition-colors focus:border-primary"
+          />
+          {errors.background && (
+            <p className="mt-1.5 text-xs text-destructive">{errors.background.message}</p>
+          )}
+        </div>
+      )}
 
       {/* الإقرار بالالتزام */}
       <div className="mt-14">

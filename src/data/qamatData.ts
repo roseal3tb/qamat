@@ -51,7 +51,7 @@ export const audience = [
     title: "المهتمون بتطوير مهاراتهم المهنية",
     desc: "واكتساب الخبرات العملية في المجالات الواعدة",
   },
-    { title: "الراغبون في تعزيز جاهزيتهم لسوق العمل", desc: "لخوض المنافسة بثقة وكفاءة أعلى" },
+  { title: "الراغبون في تعزيز جاهزيتهم لسوق العمل", desc: "" },
 ];
 
 export const journey = [
@@ -181,15 +181,19 @@ export type Program = {
   /** معرّف فريد بالإنجليزي (بدون مسافات) */
   id: string;
   name: string;
-  partner: string;
-  partnerLogo: string;
-  /** لون خلفية شعار الشريك — يطابق لون الشعار */
-  partnerBg: string;
+  /** اسم الشريك — اختياري (اتركيه فارغًا للبرامج بدون شريك) */
+  partner?: string;
+  /** شعار الشريك — اختياري (بدونه لا تظهر أي صورة) */
+  partnerLogo?: string;
+  /** لون خلفية شعار الشريك */
+  partnerBg?: string;
   description: string;
   dates: string;
   location: string;
-  /** رابط موقع المقر على خرائط قوقل */
-  mapsUrl: string;
+  /** رابط موقع المقر على خرائط قوقل — اختياري */
+  mapsUrl?: string;
+  /** وقت البرنامج اليومي (اختياري) مثل: 6 – 9 مساءً */
+  timeLabel?: string;
   /** آخر موعد للتسجيل — بتوقيت الرياض */
   deadline: string;
   deadlineLabel: string;
@@ -197,9 +201,33 @@ export type Program = {
   sheetUrl: string;
   commitmentText: string;
   commitmentNote: string;
+  /** يضيف خانتي: الجامعة + الخلفية التقنية */
+  extraFields?: boolean;
+  /** يخفي العدّاد وسطر "يُغلق التسجيل في..." ويُبقي التسجيل مفتوحًا */
+  hideDeadline?: boolean;
+  /** يُخفي كروت (التاريخ/الوقت/المكان) ويكتفي بالمعلومات داخل الوصف + رابط الموقع */
+  inlineMeta?: boolean;
 };
 
 export const programs: Program[] = [
+  {
+    id: "ai-technical-program",
+    name: "البرنامج التقني — الذكاء الاصطناعي",
+    description:
+      "ثلاثة أيام تطبيقية في عالم الذكاء الاصطناعي — من الأساس إلى التطبيق العملي، يوميًا من الساعة 6 إلى 9 مساءً.",
+    dates: "6 – 8 ديسمبر 2026",
+    location: "مساحة T2",
+    mapsUrl: "https://maps.app.goo.gl/7N27VBgxCPGYB9np8",
+    deadline: "2030-12-31T23:59:59+03:00",
+    deadlineLabel: "",
+    sheetUrl:
+      "https://script.google.com/macros/s/AKfycbw8SC4U5W-eO3rb7tjxghu25F_UAQQaVVgO9jXgualCMSKqX9GFcv_YDI9-BBaZjATH/exec",
+    commitmentText: "أقر بالتزامي بحضور جميع أيام البرنامج والالتزام بمواعيده.",
+    commitmentNote:
+      "نود التنويه بأن عدم الالتزام بالحضور أو التغيب عن أيام البرنامج قد يترتب عليه عدم استحقاق شهادة إتمام البرنامج.",
+    extraFields: true,
+    hideDeadline: true,
+  },
   {
     id: "marketing-on-ground",
     name: "التسويق على أرض الواقع",
@@ -566,7 +594,7 @@ export const featuredDepartments: { name: string }[] = [
 export const featuredPeople: FeaturedPerson[] = [
   // ===== قادة الإدارات =====
   { id: "rahaf-arifi", name: "رهف العريفي", gender: "f", group: "leader", title: "قائدة إدارة الموارد البشرية", photo: "" },
-  { id: "bareah-altayyar", name: "بارعه الطيار", gender: "f", group: "leader", title: "قائدة إدارة التقنية", photo: "" },
+  { id: "bareah-altayyar", name: "بارعة الطيار", gender: "f", group: "leader", title: "قائدة إدارة التقنية", photo: "" },
 
   // ===== نواب قادة الإدارات =====
   { id: "tolin-alsalwi", name: "تولين الصلوي", gender: "f", group: "deputy", title: "نائبة إدارة التشغيل والتطوير", photo: "" },
@@ -602,7 +630,6 @@ export const featuredPeople: FeaturedPerson[] = [
   { id: "maha-alsuhail", name: "مها السهيل", gender: "f", group: "member", title: "عضو · لجنة الابتكار والتطوير", photo: "" },
   { id: "aljawhara-aldaaj", name: "الجوهرة الداعج", gender: "f", group: "member", title: "عضو · لجنة الابتكار والتطوير", photo: "" },
   { id: "lina-altuwaijri", name: "لينا التويجري", gender: "f", group: "member", title: "عضو · لجنة الابتكار والتطوير", photo: "" },
-  { id: "huda-aldalbahi", name: "هدى الدلبحي", gender: "f", group: "member", title: "عضو · لجنة الابتكار والتطوير", photo: "" },
 ];
 
 /** يبحث عن شخص مميّز بمعرّفه */

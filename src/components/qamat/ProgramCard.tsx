@@ -109,26 +109,30 @@ export function ProgramCard({
       />
 
       <div className="relative">
-        {/* الترويسة — الشعار يمين، الاسم والشراكة يسار */}
+        {/* الترويسة — الشعار يمين (إن وُجد)، الاسم والشراكة يسار */}
         <div className="flex items-center gap-4 text-start">
-          <span
-            className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl shadow-[0_10px_26px_rgba(20,48,46,0.16)] ring-1 ring-border sm:size-[4.5rem]"
-            style={{ background: program.partnerBg }}
-          >
-            <img
-              src={program.partnerLogo}
-              alt={program.partner}
-              className="size-full object-contain"
-            />
-          </span>
+          {program.partnerLogo && (
+            <span
+              className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl shadow-[0_10px_26px_rgba(20,48,46,0.16)] ring-1 ring-border sm:size-[4.5rem]"
+              style={{ background: program.partnerBg }}
+            >
+              <img
+                src={program.partnerLogo}
+                alt={program.partner}
+                className="size-full object-contain"
+              />
+            </span>
+          )}
 
           <div className="min-w-0">
             <h2 className="text-[clamp(1.2rem,3.4vw,1.6rem)] font-semibold leading-snug">
               {program.name}
             </h2>
-            <p className="mt-1 text-xs font-medium text-accent-strong sm:text-sm">
-              بالشراكة مع {program.partner}
-            </p>
+            {program.partner && (
+              <p className="mt-1 text-xs font-medium text-accent-strong sm:text-sm">
+                بالشراكة مع {program.partner}
+              </p>
+            )}
           </div>
         </div>
 
@@ -140,6 +144,7 @@ export function ProgramCard({
         {/* المدة والمكان */}
         <div className="mt-6 flex flex-wrap justify-start gap-2.5">
           <InfoChip Icon={CalendarDays} text={program.dates} />
+          {program.timeLabel && <InfoChip Icon={Clock} text={program.timeLabel} />}
           <InfoChip Icon={MapPin} text={program.location} href={program.mapsUrl} />
         </div>
 
@@ -168,12 +173,16 @@ export function ProgramCard({
           <>
             <span aria-hidden className="qamat-gold-line mx-auto my-8 block w-40" />
 
-            <p className="mb-4 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Clock aria-hidden className="size-3.5" strokeWidth={1.8} />
-              متبقي على انتهاء التسجيل
-            </p>
+            {!program.hideDeadline && (
+              <>
+                <p className="mb-4 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <Clock aria-hidden className="size-3.5" strokeWidth={1.8} />
+                  متبقي على انتهاء التسجيل
+                </p>
 
-            <Countdown deadline={program.deadline} now={now} />
+                <Countdown deadline={program.deadline} now={now} />
+              </>
+            )}
 
             <button
               type="button"
@@ -187,9 +196,11 @@ export function ProgramCard({
               />
             </button>
 
-            <p className="mt-4 text-[0.7rem] text-muted-foreground">
-              يُغلق التسجيل في {program.deadlineLabel}
-            </p>
+            {!program.hideDeadline && program.deadlineLabel && (
+              <p className="mt-4 text-[0.7rem] text-muted-foreground">
+                يُغلق التسجيل في {program.deadlineLabel}
+              </p>
+            )}
           </>
         )}
       </div>
