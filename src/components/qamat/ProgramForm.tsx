@@ -39,6 +39,9 @@ function makeSchema(extra: boolean) {
     background: extra
       ? z.string().trim().min(3, "يرجى ذكر خلفيتك التقنية")
       : z.string().trim().optional(),
+    laptop: extra
+      ? z.enum(["نعم", "لا"], { message: "يرجى تحديد إمكانية إحضار لابتوب" })
+      : z.string().optional(),
     commitment: z.boolean().refine((v) => v === true, {
       message: "يجب الإقرار بالالتزام لإكمال التسجيل",
     }),
@@ -54,6 +57,7 @@ type FormValues = {
   major: string;
   status: (typeof STATUSES)[number];
   background?: string;
+  laptop?: "نعم" | "لا";
   commitment: boolean;
 };
 
@@ -122,6 +126,7 @@ export function ProgramForm({
           major: values.major,
           status: values.status,
           background: values.background ?? "",
+          laptop: values.laptop ?? "",
           commitment: values.commitment,
         }),
       });
@@ -294,6 +299,45 @@ export function ProgramForm({
           />
           {errors.background && (
             <p className="mt-1.5 text-xs text-destructive">{errors.background.message}</p>
+          )}
+        </div>
+      )}
+
+      {/* إمكانية إحضار لابتوب — مطلوب للمشاركة */}
+      {extra && (
+        <div className="mt-14">
+          <h2 className="text-base font-semibold sm:text-lg">
+            هل بإمكانك إحضار لابتوب؟
+            <RequiredMark />
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            إحضار اللابتوب مطلوب للمشاركة في البرنامج
+          </p>
+
+          <Controller
+            control={control}
+            name="laptop"
+            render={({ field }) => (
+              <RadioGroup
+                value={field.value}
+                onValueChange={field.onChange}
+                dir="rtl"
+                className="mt-5 flex w-full flex-wrap justify-start gap-6"
+              >
+                {(["نعم", "لا"] as const).map((v) => (
+                  <label
+                    key={v}
+                    className="flex cursor-pointer items-center gap-2 text-sm font-medium"
+                  >
+                    <RadioGroupItem value={v} />
+                    {v}
+                  </label>
+                ))}
+              </RadioGroup>
+            )}
+          />
+          {errors.laptop && (
+            <p className="mt-1.5 text-xs text-destructive">{errors.laptop.message}</p>
           )}
         </div>
       )}
