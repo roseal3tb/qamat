@@ -40,7 +40,7 @@ export function FeaturedBanner() {
             </span>
           </span>
           <span className="block truncate text-xs leading-relaxed text-muted-foreground">
-            تعرّف على الإدارات والقادة والأعضاء المتميزين
+            تعرّف على اللجان والقادة والأعضاء المتميزين
           </span>
         </span>
       </span>

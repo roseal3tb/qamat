@@ -13,7 +13,7 @@ import { Reveal, WordsReveal } from "./Reveal";
 
 /* =========================================================================
    صفحة متميزي الشهر
-   • مقدمة بارزة + الإدارات المميزة (كروت) + الأشخاص (تُضغط فتفتح الشهادة)
+   • مقدمة بارزة + اللجان المتميزة (كروت) + الأشخاص (تُضغط فتفتح الشهادة)
    • الأعضاء: مجموعات حسب اللجنة (التقنية أولًا) — الاسم فقط، واللجنة عنوان من فوق
    ========================================================================= */
 
@@ -253,7 +253,7 @@ export function FeaturedPage() {
               <WordsReveal text={`متميزو شهر ${monthName}`} />
             </h1>
             <p className="mx-auto mt-4 max-w-md text-sm leading-loose text-white/70 sm:text-base">
-              إدارات وقادة وأعضاء تميّزوا بالتزامهم وجودة عملهم خلال الشهر
+              لجان وقادة وأعضاء تميّزوا بالتزامهم وجودة عملهم خلال الشهر
             </p>
             <p className="mx-auto mt-7 max-w-sm text-sm font-medium leading-loose text-accent sm:text-base">
               إنجازك يستحق أن يُرى، شارك شهادتك واحتفِ بتميّزك
@@ -261,12 +261,12 @@ export function FeaturedPage() {
           </div>
         </Reveal>
 
-        {/* ===== الإدارات المميزة ===== */}
+        {/* ===== اللجان المتميزة ===== */}
         <div className="mt-16 md:mt-24">
           <SectionHead
             icon={Trophy}
-            title="الإدارات المميزة"
-            desc="إدارات قدّمت أداءً متكاملًا تميّزت به خلال الشهر."
+            title="اللجان المتميزة"
+            desc="لجان قدّمت أداءً متكاملًا تميّزت به خلال الشهر."
           />
           <div className="mx-auto mt-10 flex max-w-2xl flex-wrap justify-center gap-3 sm:gap-4">
             {featuredDepartments.map((d, i) => (
@@ -291,7 +291,7 @@ export function FeaturedPage() {
                   </span>
                   <h3 className="text-[0.82rem] font-semibold leading-snug">{d.name}</h3>
                   <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 text-[0.62rem] font-medium text-accent-strong">
-                    إدارة مميزة
+                    لجنة متميزة
                   </span>
                 </article>
               </Reveal>

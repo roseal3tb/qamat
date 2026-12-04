@@ -34,7 +34,13 @@ export function CertArtboard({ person }: { person: FeaturedPerson }) {
       <img
         src={CERT_BG}
         alt="شهادة قامة الشهر"
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+        }}
       />
 
       {/* اسم العضو — موسّط فوق الخط الذهبي */}
