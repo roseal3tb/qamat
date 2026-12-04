@@ -59,61 +59,37 @@ export const journey = [
     num: "01",
     title: "الجلسة التعريفية",
     subtitle: "التعرّف على برنامج قامات والانطلاق",
-    points: [
-      "التعريف بالبرنامج وأهدافه.",
-      "اكتشاف الفرص المهنية.",
-      "تحديد المسار والأهداف.",
-    ],
+    points: ["التعريف بالبرنامج وأهدافه.", "اكتشاف الفرص المهنية.", "تحديد المسار والأهداف."],
   },
   {
     num: "02",
     title: "الزيارة الميدانية",
     subtitle: "التعرّف على بيئة العمل",
-    points: [
-      "زيارة بيئة العمل.",
-      "مقابلة المختصين.",
-      "اكتساب تجربة واقعية.",
-    ],
+    points: ["زيارة بيئة العمل.", "مقابلة المختصين.", "اكتساب تجربة واقعية."],
   },
   {
     num: "03",
     title: "البرنامج التدريبي المكثف",
     subtitle: "تطوير المهارات والمعرفة",
-    points: [
-      "محاضرات تخصصية.",
-      "تطبيقات عملية.",
-      "ورش تطوير المهارات.",
-    ],
+    points: ["محاضرات تخصصية.", "تطبيقات عملية.", "ورش تطوير المهارات."],
   },
   {
     num: "04",
     title: "المشروع العملي",
     subtitle: "تحويل المعرفة إلى تطبيق",
-    points: [
-      "تطوير أفكار مبتكرة.",
-      "تنفيذ مشاريع عملية.",
-      "معالجة تحديات واقعية.",
-    ],
+    points: ["تطوير أفكار مبتكرة.", "تنفيذ مشاريع عملية.", "معالجة تحديات واقعية."],
   },
   {
     num: "05",
     title: "العرض والتقييم",
     subtitle: "قياس الأثر واستعراض الإنجازات",
-    points: [
-      "عرض المشاريع والنتائج.",
-      "تقييم المخرجات.",
-      "تقديم التوصيات.",
-    ],
+    points: ["عرض المشاريع والنتائج.", "تقييم المخرجات.", "تقديم التوصيات."],
   },
   {
     num: "06",
     title: "الختام والتمكين",
     subtitle: "الاستعداد للخطوة القادمة",
-    points: [
-      "تكريم المشاركين.",
-      "إبراز الإنجازات.",
-      "ربط المواهب بالفرص.",
-    ],
+    points: ["تكريم المشاركين.", "إبراز الإنجازات.", "ربط المواهب بالفرص."],
   },
 ];
 
@@ -140,7 +116,10 @@ export const outcomes = [
     title: "اكتساب مهارات تطبيقية وعملية",
     desc: "من خلال مشاريع تدريبية واقعية",
   },
-  { title: "تنمية مهارات العرض والتقديم والعمل الجماعي", desc: "لدى المشاركين" },
+  {
+    title: "تنمية مهارات العرض والتقديم والعمل الجماعي",
+    desc: "لدى المشاركين",
+  },
   {
     title: "بناء شبكة علاقات مهنية",
     desc: "تجمع المشاركين مع الخبراء والجهات الشريكة",
@@ -356,7 +335,7 @@ export const founders: Leader[] = [
 
 /** الإدارات واللجان */
 export const departments: Department[] = [
-   {
+  {
     name: "إدارة التقنية",
     tint: NAVY,
     leadership: [
@@ -386,8 +365,16 @@ export const departments: Department[] = [
       { name: "جود العجيمي", role: "نائبة الإدارة", photo: "" },
     ],
     committees: [
-      { name: "حنين الحربي", role: "قائدة لجنة كتابة المحتوى والتسويق", photo: "" },
-      { name: "وسن الجهني", role: "نائبة قائدة لجنة كتابة المحتوى والتسويق", photo: "" },
+      {
+        name: "حنين الحربي",
+        role: "قائدة لجنة كتابة المحتوى والتسويق",
+        photo: "",
+      },
+      {
+        name: "وسن الجهني",
+        role: "نائبة قائدة لجنة كتابة المحتوى والتسويق",
+        photo: "",
+      },
       { name: "شهد سعود", role: "قائدة لجنة التصاميم", photo: "" },
     ],
   },
@@ -562,11 +549,11 @@ export const joinInfo = {
    (البانر والصفحة والشهادة كلها تقرأ منه).
 
    gender: "f" أنثى · "m" ذكر  → يحدد ستيكر (مميّزة/مميّز) ونص الشهادة.
-   الأشخاص لهم شهادة تُفتح بالضغط. الإدارات المميزة بطاقات فقط بلا شهادة.
+   الأشخاص لهم شهادة تُفتح بالضغط. اللجان المتميزة بطاقات فقط بلا شهادة.
    لإضافة صورة: ضعها في public/members/ واكتب المسار في photo.
    ========================================================================= */
 
-export const featuredMonth = { monthName: "أكتوبر", year: "2026" };
+export const featuredMonth = { monthName: "نوفمبر", year: "2026" };
 
 export type Gender = "f" | "m";
 
@@ -584,52 +571,224 @@ export type FeaturedPerson = {
   photo?: string;
 };
 
-/** الإدارات المميزة — بطاقات فقط، بلا شهادة */
+/** اللجان المتميزة — بطاقات فقط، بلا شهادة */
 export const featuredDepartments: { name: string }[] = [
-  { name: "إدارة الموارد البشرية" },
-  { name: "إدارة الإعلام والمحتوى" },
+  { name: "لجنة الابتكار و التطوير" },
+  { name: "لجنة التصاميم" },
 ];
 
 /** الأشخاص المميزون — لكلٍّ شهادة تُفتح بالضغط */
 export const featuredPeople: FeaturedPerson[] = [
   // ===== قادة الإدارات =====
-  { id: "rahaf-arifi", name: "رهف العريفي", gender: "f", group: "leader", title: "قائدة إدارة الموارد البشرية", photo: "" },
-  { id: "bareah-altayyar", name: "بارعة الطيار", gender: "f", group: "leader", title: "قائدة إدارة التقنية", photo: "" },
+  {
+    id: "rahaf-arifi",
+    name: "رهف العريفي",
+    gender: "f",
+    group: "leader",
+    title: "قائدة إدارة الموارد البشرية",
+    photo: "",
+  },
 
   // ===== نواب قادة الإدارات =====
-  { id: "tolin-alsalwi", name: "تولين الصلوي", gender: "f", group: "deputy", title: "نائبة إدارة التشغيل والتطوير", photo: "" },
-  { id: "shaden-alrashoud", name: "شادن الرشود", gender: "f", group: "deputy", title: "نائبة إدارة الموارد البشرية", photo: "" },
+  {
+    id: "Joud-Alajimi",
+    name: "جود العجيمي",
+    gender: "f",
+    group: "deputy",
+    title: "نائبة إدارة الاعلام المحتوى",
+    photo: "",
+  },
 
   // ===== قادة اللجان =====
-  { id: "hanin-alsalehi", name: "حنين الصالحي", gender: "f", group: "committee", title: "قائدة لجنة كتابة المحتوى والتسويق", photo: "" },
-  { id: "dana-alsaleh", name: "دانه الصالح", gender: "f", group: "committee", title: "قائدة لجنة الشراكات", photo: "" },
-  { id: "nouf-alotaibi", name: "نوف العتيبي", gender: "f", group: "committee", title: "قائدة لجنة التعاونات", photo: "" },
-  { id: "abdulrahman-alshneifi", name: "عبدالرحمن الشنيفي", gender: "m", group: "committee", title: "قائد لجنة متابعة الأداء", photo: "" },
-  { id: "turki-alsahli", name: "تركي السهلي", gender: "m", group: "committee", title: "قائد لجنة الابتكار والتطوير", photo: "" },
-
+  {
+    id: "turki-alsahil",
+    name: "تركي السهلي",
+    gender: "m",
+    group: "leader",
+    title: "قائد لجنة الابتكار و التطوير",
+    photo: "",
+  },
+  {
+    id: "ghala-alsubaie",
+    name: "غلا السبيعي",
+    gender: "f",
+    group: "leader",
+    title: "قائدة لجنة التصماميم",
+    photo: "",
+  },
+  {
+    id: "danah-alsaleh",
+    name: "دانة الصالح",
+    gender: "f",
+    group: "leader",
+    title: "قائدة لجنة الشراكات",
+    photo: "",
+  },
+  {
+    id: "nouf-alotaibi",
+    name: "نوف العتيبي",
+    gender: "f",
+    group: "leader",
+    title: "قائدة لجنة التعاونات",
+    photo: "",
+  },
   // ===== الأعضاء =====
   // لجنة الاستقطاب
-  { id: "abdullah-almutairi", name: "عبدالله المطيري", gender: "m", group: "member", title: "عضو · لجنة الاستقطاب", photo: "" },
-  { id: "maram-almutairi", name: "مرام المطيري", gender: "f", group: "member", title: "عضو · لجنة الاستقطاب", photo: "" },
+  {
+    id: "abdullah-almutairi",
+    name: "عبدالله المطيري",
+    gender: "m",
+    group: "member",
+    title: "عضو · لجنة الاستقطاب",
+    photo: "",
+  },
+  {
+    id: "sarah-abudhaib",
+    name: "ساره ابوذيب",
+    gender: "f",
+    group: "member",
+    title: "عضو · لجنة الاستقطاب",
+    photo: "",
+  },
   // لجنة متابعة الأداء
-  { id: "jouri-alshehri", name: "جوري الشهري", gender: "f", group: "member", title: "عضو · لجنة متابعة الأداء", photo: "" },
-  { id: "reetaj-alqahtani", name: "ريتاج القحطاني", gender: "f", group: "member", title: "عضو · لجنة متابعة الأداء", photo: "" },
+  {
+    id: "jouri-alshehri",
+    name: "جوري الشهري",
+    gender: "f",
+    group: "member",
+    title: "عضو · لجنة متابعة الأداء",
+    photo: "",
+  },
+  {
+    id: "reetaj-alqahtani",
+    name: "ريتاج القحطاني",
+    gender: "f",
+    group: "member",
+    title: "عضو · لجنة متابعة الأداء",
+    photo: "",
+  },
+  {
+    id: "jouri-alanazi",
+    name: "جوري العنزي",
+    gender: "f",
+    group: "member",
+    title: "عضو · لجنة متابعة الأداء",
+    photo: "",
+  },
   // لجنة التعاونات
-  { id: "alyaa-alissa", name: "علياء العيسى", gender: "f", group: "member", title: "عضو · لجنة التعاونات", photo: "" },
+
   // لجنة التصوير والمونتاج
-  { id: "saud-alosaimi", name: "سعود العصيمي", gender: "m", group: "member", title: "عضو · لجنة التصوير والمونتاج", photo: "" },
-  { id: "haifa-alomair", name: "هيفاء العمير", gender: "f", group: "member", title: "عضو · لجنة التصوير والمونتاج", photo: "" },
-  { id: "abrar-alshahrani", name: "ابرار الشهراني", gender: "f", group: "member", title: "عضو · لجنة التصوير والمونتاج", photo: "" },
+  {
+    id: "saud-alasaimi",
+    name: "سعود العصيمي",
+    gender: "m",
+    group: "member",
+    title: "عضو · لجنة التصوير و المونتاج",
+    photo: "",
+  },
   // لجنة التصاميم
-  { id: "reham-bendawood", name: "رهام بن داود", gender: "f", group: "member", title: "عضو · لجنة التصاميم", photo: "" },
-  { id: "atheer-alotaibi", name: "اثير العتيبي", gender: "f", group: "member", title: "عضو · لجنة التصاميم", photo: "" },
-  { id: "dana-alzuaibi", name: "دانه الزعيبي", gender: "f", group: "member", title: "عضو · لجنة التصاميم", photo: "" },
-  { id: "sara-alsuwailem", name: "ساره السويلم", gender: "f", group: "member", title: "عضو · لجنة التصاميم", photo: "" },
+
+  {
+    id: "atheer-alotaibi",
+    name: "اثير العتيبي",
+    gender: "f",
+    group: "member",
+    title: "عضو · لجنة التصاميم",
+    photo: "",
+  },
+  {
+    id: "dana-alzuaibi",
+    name: "دانه الزعيبي",
+    gender: "f",
+    group: "member",
+    title: "عضو · لجنة التصاميم",
+    photo: "",
+  },
+
   // لجنة الابتكار والتطوير
-  { id: "wajd-alsuhaimi", name: "وجد السهيمي", gender: "f", group: "member", title: "عضو · لجنة الابتكار والتطوير", photo: "" },
-  { id: "maha-alsuhail", name: "مها السهيل", gender: "f", group: "member", title: "عضو · لجنة الابتكار والتطوير", photo: "" },
-  { id: "aljawhara-aldaaj", name: "الجوهرة الداعج", gender: "f", group: "member", title: "عضو · لجنة الابتكار والتطوير", photo: "" },
-  { id: "lina-altuwaijri", name: "لينا التويجري", gender: "f", group: "member", title: "عضو · لجنة الابتكار والتطوير", photo: "" },
+  {
+    id: "dana-alhilal",
+    name: "داناالهلال",
+    gender: "f",
+    group: "member",
+    title: "عضو · لجنة الابتكار والتطوير",
+    photo: "",
+  },
+  {
+    id: "ghala-alrasheed",
+    name: "غلا الرشيد ",
+    gender: "f",
+    group: "member",
+    title: "عضو · لجنة الابتكار والتطوير",
+    photo: "",
+  },
+  {
+    id: "Sarah-alqahtani",
+    name: "ساره القحطاني ",
+    gender: "f",
+    group: "member",
+    title: "عضو · لجنة الابتكار والتطوير",
+    photo: "",
+  },
+  // المحتوى و التسويق
+  {
+    id: "alaa-alasri",
+    name: "الاء الصري ",
+    gender: "f",
+    group: "member",
+    title: "عضو · لجنة المحتوى و التسويق",
+    photo: "",
+  },
+  {
+    id: "faisal-altarifi",
+    name: "فيصل الطريفي ",
+    gender: "m",
+    group: "member",
+    title: "عضو · لجنة المحتوى و التسويق",
+    photo: "",
+  },
+  // لجنة التنظيم
+  {
+    id: "joud-shuraibati",
+    name: "جود شريباني  ",
+    gender: "f",
+    group: "member",
+    title: "عضو · لجنة التنظيم  ",
+    photo: "",
+  },
+  {
+    id: "Wasan-aburas",
+    name: "وسن ابوراس  ",
+    gender: "f",
+    group: "member",
+    title: "عضو · لجنة التنظيم  ",
+    photo: "",
+  },
+  // لجنة التقنية
+  {
+    id: "dania-aldosari",
+    name: " دانية الدوسري  ",
+    gender: "f",
+    group: "member",
+    title: "عضو · لجنة التقنية  ",
+    photo: "",
+  },
+  {
+    id: "mryam-bamohaimoud",
+    name: " مريم بامحيمود  ",
+    gender: "f",
+    group: "member",
+    title: "عضو · لجنة التقنية  ",
+    photo: "",
+  },
+  {
+    id: "fajr-aldahmash",
+    name: " فجر الدهمش  ",
+    gender: "f",
+    group: "member",
+    title: "عضو · لجنة التقنية  ",
+    photo: "",
+  },
 ];
 
 /** يبحث عن شخص مميّز بمعرّفه */
