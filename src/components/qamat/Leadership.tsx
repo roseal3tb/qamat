@@ -140,6 +140,37 @@ function DepartmentBlock({ dept }: { dept: Department }) {
           ))}
         </div>
       )}
+
+      {/* أعضاء اللجان */}
+      {dept.members?.map((group) => (
+        <div key={group.committee} className="mt-10 sm:mt-12">
+          <Reveal>
+            <div className="flex items-center justify-center gap-3">
+              <span
+                aria-hidden
+                className="h-px w-8 sm:w-12"
+                style={{ background: `linear-gradient(90deg, transparent, ${tintColor})` }}
+              />
+              <h4 className="text-sm font-semibold text-muted-foreground sm:text-[0.95rem]">
+                أعضاء {group.committee}
+              </h4>
+              <span
+                aria-hidden
+                className="h-px w-8 sm:w-12"
+                style={{ background: `linear-gradient(90deg, ${tintColor}, transparent)` }}
+              />
+            </div>
+          </Reveal>
+
+          <div className="mt-5 flex flex-wrap items-stretch justify-center gap-3 sm:gap-4">
+            {group.members.map((member, i) => (
+              <Reveal key={`${member.name}-${i}`} delay={Math.min(i, 8) * 0.04}>
+                <LeaderCard leader={member} tint={dept.tint} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
