@@ -314,6 +314,14 @@ export type Department = {
   leadership: Leader[];
   /** قادة اللجان التابعة للإدارة */
   committees: Leader[];
+  /** أعضاء الإدارة مقسّمين حسب اللجان */
+  members?: CommitteeMembers[];
+};
+
+export type CommitteeMembers = {
+  /** اسم اللجنة كما يظهر فوق أعضائها */
+  committee: string;
+  members: Leader[];
 };
 
 /* ألوان الهوية بصيغة HSL */
@@ -343,6 +351,18 @@ export const departments: Department[] = [
       { name: "روز العتيبي", role: "نائبة الإدارة", photo: "" },
     ],
     committees: [],
+    members: [
+      {
+        committee: "اللجنة التقنية",
+        members: [
+          { name: "دانيه الدوسري", role: "عضو فعال", photo: "" },
+          { name: "عبدالرحمن الزير", role: "عضو فعال", photo: "" },
+          { name: "مريم بامحيمود", role: "عضو فعال", photo: "" },
+          { name: "ماجد العنزي", role: "عضو فعال", photo: "" },
+          { name: "فجر الدهمش", role: "عضو فعال", photo: "" },
+        ],
+      },
+    ],
   },
   {
     name: "إدارة الموارد البشرية",
@@ -354,6 +374,33 @@ export const departments: Department[] = [
     committees: [
       { name: "جوان الحربي", role: "قائدة لجنة الاستقطاب", photo: "" },
       { name: "عبدالرحمن الشنيفي", role: "قائد لجنة متابعة الأداء", photo: "" },
+    ],
+    members: [
+      {
+        committee: "لجنة الاستقطاب",
+        members: [
+          { name: "دينا المطيري", role: "عضو فعال", photo: "" },
+          { name: "الجوري المطيري", role: "عضو فعال", photo: "" },
+          { name: "عبدالله المطيري", role: "عضو فعال", photo: "" },
+          { name: "مرام المطيري", role: "عضو فعال", photo: "" },
+          { name: "العذوب بن نحيت", role: "عضو فعال", photo: "" },
+          { name: "ساره ابوذيب", role: "عضو فعال", photo: "" },
+          { name: "فاطمة بن دوخي", role: "عضو فعال", photo: "" },
+          { name: "شيخه الرويس", role: "عضو فعال", photo: "" },
+          { name: "سعود الطليحان", role: "عضو فعال", photo: "" },
+        ],
+      },
+      {
+        committee: "لجنة متابعة الأداء",
+        members: [
+          { name: "جوري الشهري", role: "عضو فعال", photo: "" },
+          { name: "ريتاج القحطاني", role: "عضو فعال", photo: "" },
+          { name: "جوري العنزي", role: "عضو فعال", photo: "" },
+          { name: "ليان الزايدي", role: "عضو فعال", photo: "" },
+          { name: "رائد الموسى", role: "عضو فعال", photo: "" },
+          { name: "زهراء النخلي", role: "عضو فعال", photo: "" },
+        ],
+      },
     ],
   },
 
@@ -377,6 +424,43 @@ export const departments: Department[] = [
       },
       { name: "شهد سعود", role: "قائدة لجنة التصاميم", photo: "" },
     ],
+    members: [
+      {
+        committee: "لجنة كتابة المحتوى والتسويق",
+        members: [
+          { name: "عمر البسام", role: "عضو فعال", photo: "" },
+          { name: "فيصل الطريفي", role: "عضو فعال", photo: "" },
+          { name: "الاء الصري", role: "عضو فعال", photo: "" },
+          { name: "ابرار الشهراني", role: "عضو فعال", photo: "" },
+          { name: "شذى ورد", role: "عضو فعال", photo: "" },
+          { name: "ريماس البصير", role: "عضو فعال", photo: "" },
+          { name: "نوره الجريوي", role: "عضو فعال", photo: "" },
+        ],
+      },
+      {
+        committee: "لجنة التصاميم",
+        members: [
+          { name: "إيلاف النشوان", role: "عضو فعال", photo: "" },
+          { name: "لينا الدخيّل", role: "عضو فعال", photo: "" },
+          { name: "لمى الرويشد", role: "عضو فعال", photo: "" },
+          { name: "رهام بن داود", role: "عضو فعال", photo: "" },
+          { name: "اثير العتيبي", role: "عضو فعال", photo: "" },
+          { name: "دانه الزعيبي", role: "عضو فعال", photo: "" },
+          { name: "دانه البصيلي", role: "عضو فعال", photo: "" },
+          { name: "منيره الباهلي", role: "عضو فعال", photo: "" },
+          { name: "سارة السويلم", role: "عضو فعال", photo: "" },
+        ],
+      },
+      {
+        committee: "لجنة التصوير والمونتاج",
+        members: [
+          { name: "هيفاء العمير", role: "عضو فعال", photo: "" },
+          { name: "سعود العصيمي", role: "عضو فعال", photo: "" },
+          { name: "نوره العتيبي", role: "عضو فعال", photo: "" },
+          { name: "ليان العتيبي", role: "عضو فعال", photo: "" },
+        ],
+      },
+    ],
   },
   {
     name: "إدارة العلاقات العامة",
@@ -389,6 +473,34 @@ export const departments: Department[] = [
       { name: "دانه الصالح", role: "قائدة لجنة الشراكات", photo: "" },
       { name: "نوف العتيبي", role: "قائدة لجنة التعاونات", photo: "" },
     ],
+    members: [
+      {
+        committee: "لجنة الشراكات",
+        members: [
+          { name: "بندر العتيبي", role: "عضو فعال", photo: "" },
+          { name: "عبدالرحمن الريس", role: "عضو فعال", photo: "" },
+          { name: "رهف القحطاني", role: "عضو فعال", photo: "" },
+          { name: "أسما المرشد", role: "عضو فعال", photo: "" },
+          { name: "صيته بن ثويني", role: "عضو فعال", photo: "" },
+          { name: "يارا المبيريك", role: "عضو فعال", photo: "" },
+          { name: "لارا الضويان", role: "عضو فعال", photo: "" },
+          { name: "فيصل الشهري", role: "عضو فعال", photo: "" },
+        ],
+      },
+      {
+        committee: "لجنة التعاونات",
+        members: [
+          { name: "ساره البراك", role: "عضو فعال", photo: "" },
+          { name: "جود بن الشيخ", role: "عضو فعال", photo: "" },
+          { name: "ديمه الرويلي", role: "عضو فعال", photo: "" },
+          { name: "دانه الشمالي", role: "عضو فعال", photo: "" },
+          { name: "رنيم التويجري", role: "عضو فعال", photo: "" },
+          { name: "لانا القحطاني", role: "عضو فعال", photo: "" },
+          { name: "لمار السحيباني", role: "عضو فعال", photo: "" },
+          { name: "ريتاج القحطاني", role: "عضو فعال", photo: "" },
+        ],
+      },
+    ],
   },
   {
     name: "إدارة التشغيل والتطوير",
@@ -400,6 +512,43 @@ export const departments: Department[] = [
     committees: [
       { name: "تركي السهلي", role: "قائد لجنة الابتكار", photo: "" },
       { name: "الجازي القضيبي", role: "قائدة لجنة التنظيم", photo: "" },
+    ],
+    members: [
+      {
+        committee: "لجنة الابتكار والتطوير",
+        members: [
+          { name: "ريما المجيديع", role: "عضو مرن – لجنة الشراكات", photo: "" },
+          { name: "وجد السهيمي", role: "عضو فعال", photo: "" },
+          { name: "ساره القحطاني", role: "عضو فعال", photo: "" },
+          { name: "الجوهره الداعج", role: "عضو فعال", photo: "" },
+          { name: "دانه الهلال", role: "عضو فعال", photo: "" },
+          { name: "هدى الدلبحي", role: "عضو فعال", photo: "" },
+          { name: "مها السهيل", role: "عضو فعال", photo: "" },
+          { name: "لينا التويجري", role: "عضو فعال", photo: "" },
+          { name: "ريناد الجويزع", role: "عضو فعال", photo: "" },
+          { name: "غلا الرشيد", role: "عضو فعال", photo: "" },
+          { name: "ريناد القرني", role: "عضو فعال", photo: "" },
+          { name: "غلا العمر", role: "عضو فعال", photo: "" },
+          { name: "ريماس المهيدب", role: "عضو فعال", photo: "" },
+          { name: "هناء الزهراني", role: "عضو فعال", photo: "" },
+          { name: "غلا العبود", role: "عضو فعال", photo: "" },
+        ],
+      },
+      {
+        committee: "لجنة التنظيم",
+        members: [
+          { name: "غلا العبداللطيف", role: "عضو فعال", photo: "" },
+          { name: "ولاء العتيبي", role: "عضو فعال", photo: "" },
+          { name: "وسن ابوراس", role: "عضو فعال", photo: "" },
+          { name: "جود شريباتي", role: "عضو فعال", photo: "" },
+          { name: "ديم الماضي", role: "عضو فعال", photo: "" },
+          { name: "ديما الحمود", role: "عضو فعال", photo: "" },
+          { name: "ريماس القحطاني", role: "عضو فعال", photo: "" },
+          { name: "فيصل العمر", role: "عضو فعال", photo: "" },
+          { name: "لين السعد", role: "عضو فعال", photo: "" },
+          { name: "رغد القحطاني", role: "عضو فعال", photo: "" },
+        ],
+      },
     ],
   },
 ];
