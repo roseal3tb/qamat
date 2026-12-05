@@ -28,10 +28,13 @@ function LeaderCard({
   leader,
   tint,
   size = "sm",
+  showRole = true,
 }: {
   leader: Leader;
   tint: string;
   size?: "sm" | "md";
+  /** إخفاء المنصب وإظهار الاسم فقط (للأعضاء) */
+  showRole?: boolean;
 }) {
   const big = size === "md";
 
@@ -77,13 +80,15 @@ function LeaderCard({
           <h4 className={`font-semibold leading-tight ${big ? "text-sm sm:text-base" : "text-[0.78rem] sm:text-xs"}`}>
             {leader.name}
           </h4>
-          <p
-            className={`mt-1 leading-normal text-muted-foreground ${
-              big ? "text-xs" : "text-[0.68rem] sm:text-[0.72rem]"
-            }`}
-          >
-            {leader.role}
-          </p>
+          {showRole && (
+            <p
+              className={`mt-1 leading-normal text-muted-foreground ${
+                big ? "text-xs" : "text-[0.68rem] sm:text-[0.72rem]"
+              }`}
+            >
+              {leader.role}
+            </p>
+          )}
         </div>
       </div>
     </article>
@@ -162,10 +167,11 @@ function DepartmentBlock({ dept }: { dept: Department }) {
             </div>
           </Reveal>
 
-          <div className="mt-5 flex flex-wrap items-stretch justify-center gap-3 sm:gap-4">
+          {/* بحد أقصى ٥ كروت في الصف */}
+          <div className="mx-auto mt-5 flex max-w-[740px] flex-wrap items-stretch justify-center gap-3 sm:max-w-[860px] sm:gap-4">
             {group.members.map((member, i) => (
               <Reveal key={`${member.name}-${i}`} delay={Math.min(i, 8) * 0.04}>
-                <LeaderCard leader={member} tint={dept.tint} />
+                <LeaderCard leader={member} tint={dept.tint} showRole={false} />
               </Reveal>
             ))}
           </div>
