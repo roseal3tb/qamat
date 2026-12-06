@@ -166,6 +166,8 @@ export type Program = {
   partnerLogo?: string;
   /** لون خلفية شعار الشريك */
   partnerBg?: string;
+  /** نص بديل للشعار — يُستخدم عندما لا يوجد اسم شريك ظاهر */
+  partnerLogoAlt?: string;
   description: string;
   dates: string;
   location: string;
@@ -192,6 +194,8 @@ export const programs: Program[] = [
   {
     id: "ai-technical-program",
     name: "البرنامج التقني — الذكاء الاصطناعي",
+    partnerLogo: "/partners/etra.png",
+    partnerLogoAlt: "ETRA",
     description:
       "ثلاثة أيام تطبيقية في عالم الذكاء الاصطناعي — من الأساس إلى التطبيق العملي، يوميًا من الساعة 6 إلى 9 مساءً.",
     dates: "6 – 8 ديسمبر 2026",
