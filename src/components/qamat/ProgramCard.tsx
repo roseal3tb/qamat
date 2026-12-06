@@ -118,7 +118,7 @@ export function ProgramCard({
             >
               <img
                 src={program.partnerLogo}
-                alt={program.partner}
+                alt={program.partner ?? program.partnerLogoAlt}
                 className="size-full object-contain"
               />
             </span>
