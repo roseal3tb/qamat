@@ -15,6 +15,8 @@ import { Route as FeaturedRouteImport } from './routes/featured'
 import { Route as JoinRouteImport } from './routes/join'
 import { Route as ProgramsRouteImport } from './routes/programs'
 import { Route as TeamRouteImport } from './routes/team'
+import { Route as ImpactIndexRouteImport } from './routes/impact.index'
+import { Route as ImpactIdRouteImport } from './routes/impact.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +48,16 @@ const TeamRoute = TeamRouteImport.update({
   path: '/team',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImpactIndexRoute = ImpactIndexRouteImport.update({
+  id: '/impact/',
+  path: '/impact/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpactIdRoute = ImpactIdRouteImport.update({
+  id: '/impact/$id',
+  path: '/impact/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +66,8 @@ export interface FileRoutesByFullPath {
   '/join': typeof JoinRoute
   '/programs': typeof ProgramsRoute
   '/team': typeof TeamRoute
+  '/impact/$id': typeof ImpactIdRoute
+  '/impact/': typeof ImpactIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +76,8 @@ export interface FileRoutesByTo {
   '/join': typeof JoinRoute
   '/programs': typeof ProgramsRoute
   '/team': typeof TeamRoute
+  '/impact/$id': typeof ImpactIdRoute
+  '/impact': typeof ImpactIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,12 +87,30 @@ export interface FileRoutesById {
   '/join': typeof JoinRoute
   '/programs': typeof ProgramsRoute
   '/team': typeof TeamRoute
+  '/impact/$id': typeof ImpactIdRoute
+  '/impact/': typeof ImpactIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contact' | '/featured' | '/join' | '/programs' | '/team'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/featured'
+    | '/join'
+    | '/programs'
+    | '/team'
+    | '/impact/$id'
+    | '/impact/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/featured' | '/join' | '/programs' | '/team'
+  to:
+    | '/'
+    | '/contact'
+    | '/featured'
+    | '/join'
+    | '/programs'
+    | '/team'
+    | '/impact/$id'
+    | '/impact'
   id:
     | '__root__'
     | '/'
@@ -85,6 +119,8 @@ export interface FileRouteTypes {
     | '/join'
     | '/programs'
     | '/team'
+    | '/impact/$id'
+    | '/impact/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -94,6 +130,8 @@ export interface RootRouteChildren {
   JoinRoute: typeof JoinRoute
   ProgramsRoute: typeof ProgramsRoute
   TeamRoute: typeof TeamRoute
+  ImpactIdRoute: typeof ImpactIdRoute
+  ImpactIndexRoute: typeof ImpactIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -140,6 +178,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeamRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/impact/': {
+      id: '/impact/'
+      path: '/impact'
+      fullPath: '/impact/'
+      preLoaderRoute: typeof ImpactIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impact/$id': {
+      id: '/impact/$id'
+      path: '/impact/$id'
+      fullPath: '/impact/$id'
+      preLoaderRoute: typeof ImpactIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -150,6 +202,8 @@ const rootRouteChildren: RootRouteChildren = {
   JoinRoute: JoinRoute,
   ProgramsRoute: ProgramsRoute,
   TeamRoute: TeamRoute,
+  ImpactIdRoute: ImpactIdRoute,
+  ImpactIndexRoute: ImpactIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

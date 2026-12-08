@@ -5,6 +5,7 @@ import { Fields } from "@/components/qamat/Fields";
 import { Footer } from "@/components/qamat/Footer";
 import { Hero } from "@/components/qamat/Hero";
 import { Impact } from "@/components/qamat/Impact";
+import { ImpactIndex } from "@/components/impact/ImpactIndex";
 import { Journey } from "@/components/qamat/Journey";
 import { Navbar } from "@/components/qamat/Navbar";
 import { Objectives } from "@/components/qamat/Objectives";
@@ -44,6 +45,7 @@ function Index() {
         <Journey />
         <Fields />
         <Partners />
+        <ImpactIndex variant="home" />
         <Sponsors />
         <Outcomes />
         <Transformation />
