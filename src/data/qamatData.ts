@@ -16,7 +16,6 @@ export const navLinks = [
   { label: "الرئيسية", href: "#hero" },
   { label: "التسجيل في برامجنا", href: "/programs" },
   { label: "عن قامات", href: "#about" },
-  { label: "إنجازاتنا", href: "/impact" },
   { label: "متميزو الشهر", href: "/featured" },
   { label: "قاماتنا", href: "/team" },
   { label: "تواصل معنا", href: "/contact" },
@@ -167,8 +166,6 @@ export type Program = {
   partnerLogo?: string;
   /** لون خلفية شعار الشريك */
   partnerBg?: string;
-  /** نص بديل للشعار — يُستخدم عندما لا يوجد اسم شريك ظاهر */
-  partnerLogoAlt?: string;
   description: string;
   dates: string;
   location: string;
@@ -195,8 +192,6 @@ export const programs: Program[] = [
   {
     id: "ai-technical-program",
     name: "البرنامج التقني — الذكاء الاصطناعي",
-    partnerLogo: "/partners/etra.png",
-    partnerLogoAlt: "ETRA",
     description:
       "ثلاثة أيام تطبيقية في عالم الذكاء الاصطناعي — من الأساس إلى التطبيق العملي، يوميًا من الساعة 6 إلى 9 مساءً.",
     dates: "6 – 8 ديسمبر 2026",
@@ -292,7 +287,6 @@ export const contact = {
 export const footerLinks = [
   { label: "التسجيل في برامجنا", href: "/programs" },
   { label: "عن قامات", href: "#about" },
-  { label: "إنجازاتنا", href: "/impact" },
   { label: "متميزو الشهر", href: "/featured" },
   { label: "قاماتنا", href: "/team" },
   { label: "تواصل معنا", href: "/contact" },
