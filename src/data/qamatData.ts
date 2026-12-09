@@ -16,6 +16,7 @@ export const navLinks = [
   { label: "الرئيسية", href: "#hero" },
   { label: "التسجيل في برامجنا", href: "/programs" },
   { label: "عن قامات", href: "#about" },
+  { label: "إنجازاتنا", href: "/impact" },
   { label: "متميزو الشهر", href: "/featured" },
   { label: "قاماتنا", href: "/team" },
   { label: "تواصل معنا", href: "/contact" },
@@ -146,6 +147,7 @@ export const stats = [
  */
 export const partners: { name: string; logo: string }[] = [
   { name: "هيدواي", logo: "/partners/partner-1.png" },
+  { name: "إترا", logo: "/partners/etra.png" },
 ];
 
 /* =========================================================================
@@ -291,6 +293,7 @@ export const contact = {
 export const footerLinks = [
   { label: "التسجيل في برامجنا", href: "/programs" },
   { label: "عن قامات", href: "#about" },
+  { label: "إنجازاتنا", href: "/impact" },
   { label: "متميزو الشهر", href: "/featured" },
   { label: "قاماتنا", href: "/team" },
   { label: "تواصل معنا", href: "/contact" },

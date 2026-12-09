@@ -11,7 +11,7 @@ const SLOTS = 4;
  * حتى يمتلئ المستطيل بلون واحد متصل بلا حواف.
  * الترتيب مطابق لترتيب partners في qamatData.ts
  */
-const PARTNER_BG = ["#F5A11E"];
+const PARTNER_BG = ["#F5A11E", "#FFFFFF"];
 
 export function Partners() {
   const upcoming = Math.max(0, SLOTS - partners.length);
