@@ -861,7 +861,7 @@ export const featuredPeople: FeaturedPerson[] = [
   // لجنة الابتكار والتطوير
   {
     id: "dana-alhilal",
-    name: "داناالهلال",
+    name: "دانه الهلال",
     gender: "f",
     group: "member",
     title: "عضو · لجنة الابتكار والتطوير",
