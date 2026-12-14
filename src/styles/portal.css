@@ -1,0 +1,500 @@
+/* =========================================================
+   QAMAT — بوابة الأعضاء
+   ---------------------------------------------------------
+   امتداد لهوية الموقع (src/styles.css): نفس المتغيرات والألوان،
+   وكل الأصناف هنا تبدأ بـ .qp- حتى لا تمس صفحات الموقع العامة.
+   يُحمَّل فقط داخل مسارات /portal.
+   ========================================================= */
+
+/* داخل طبقة components حتى تتغلب أصناف Tailwind (utilities) عند الحاجة */
+@layer components {
+  .qp-root {
+    --qp-sidebar-w: 17rem;
+    --qp-sidebar-w-collapsed: 5.25rem;
+    --qp-surface: #eef3f1;
+    --qp-surface-2: #f5f8f6;
+    --qp-line: rgba(20, 48, 46, 0.1);
+    --qp-line-strong: rgba(20, 48, 46, 0.16);
+    --qp-teal: #19474c;
+    --qp-teal-soft: rgba(25, 71, 76, 0.08);
+    --qp-gold: #a88d68;
+    --qp-gold-strong: #8a7150;
+    --qp-gold-soft: rgba(168, 141, 104, 0.14);
+    --qp-navy: #1b264a;
+    --qp-danger: #b94a48;
+    --qp-danger-soft: rgba(185, 74, 72, 0.1);
+    --qp-success: #2f7a5f;
+    --qp-success-soft: rgba(47, 122, 95, 0.11);
+    --qp-info: #3f6a8a;
+    --qp-info-soft: rgba(63, 106, 138, 0.1);
+    --qp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    min-height: 100dvh;
+  }
+
+  /* ---------- الشريط الجانبي — بلوك الهوية الغامقة (مثل الهيرو) ---------- */
+
+  .qp-sidebar {
+    position: fixed;
+    inset-block: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 40;
+    width: var(--qp-sidebar-w);
+    flex-direction: column;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    isolation: isolate;
+    color: #f2ede2;
+    border: 1px solid rgba(168, 141, 104, 0.3);
+    background-color: #19474c;
+    background-image:
+      radial-gradient(circle at 85% 0%, rgba(168, 141, 104, 0.4) 0%, transparent 42%),
+      radial-gradient(circle at 0% 100%, rgba(27, 38, 74, 0.85) 0%, transparent 60%),
+      linear-gradient(165deg, #1b264a 0%, #19474c 55%, #123b40 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(242, 237, 226, 0.1),
+      0 22px 60px rgba(14, 34, 38, 0.22);
+    transition: width 0.35s var(--qp-ease);
+  }
+
+  .qp-sidebar::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(168, 141, 104, 0.85), transparent);
+  }
+
+  .qp-sidebar[data-collapsed="true"] {
+    width: var(--qp-sidebar-w-collapsed);
+  }
+
+  .qp-main {
+    padding-inline-start: calc(var(--qp-sidebar-w) + 1.5rem);
+    transition: padding 0.35s var(--qp-ease);
+  }
+
+  .qp-root[data-collapsed="true"] .qp-main {
+    padding-inline-start: calc(var(--qp-sidebar-w-collapsed) + 1.5rem);
+  }
+
+  @media (max-width: 1023px) {
+    .qp-main,
+    .qp-root[data-collapsed="true"] .qp-main {
+      padding-inline-start: 0;
+    }
+  }
+
+  .qp-nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: 0.95rem;
+    font-size: 0.9rem;
+    color: rgba(242, 237, 226, 0.72);
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .qp-nav-link:hover {
+    color: #f7f4ed;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .qp-nav-link[aria-current="page"] {
+    color: #14202a;
+    font-weight: 600;
+  }
+
+  .qp-nav-link:focus-visible {
+    outline: 2px solid #c9ab7e;
+    outline-offset: 2px;
+  }
+
+  .qp-nav-pill {
+    position: absolute;
+    inset: 0;
+    border-radius: 0.95rem;
+    background: linear-gradient(135deg, #d9c09a, #a88d68);
+    box-shadow: 0 8px 22px rgba(8, 20, 24, 0.25);
+  }
+
+  .qp-nav-badge {
+    margin-inline-start: auto;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding-inline: 0.35rem;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 999px;
+    background: #c9ab7e;
+    color: #14202a;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  .qp-nav-link[aria-current="page"] .qp-nav-badge {
+    background: #14202a;
+    color: #f2ede2;
+  }
+
+  /* ---------- الشعار بلون حسب السياق (قناع من شعار الموقع) ---------- */
+
+  .qp-mark {
+    display: inline-block;
+    aspect-ratio: 1;
+    -webkit-mask: url("/logo.png") center / contain no-repeat;
+    mask: url("/logo.png") center / contain no-repeat;
+    background: currentColor;
+  }
+
+  .qp-mark-gold {
+    background: linear-gradient(160deg, #e3cba5 0%, #a88d68 55%, #8a7150 100%);
+  }
+
+  /* ---------- البطاقات والأسطح ---------- */
+
+  .qp-card {
+    background: var(--qp-surface);
+    border: 1px solid var(--qp-line);
+    border-radius: 1.35rem;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .qp-card-hover {
+    transition:
+      box-shadow 0.3s var(--qp-ease),
+      transform 0.3s var(--qp-ease),
+      border-color 0.3s ease;
+  }
+
+  .qp-card-hover:hover {
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-2px);
+    border-color: rgba(168, 141, 104, 0.35);
+  }
+
+  .qp-well {
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--qp-line);
+    border-radius: 1rem;
+  }
+
+  .qp-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: #f2ede2;
+    border-radius: 1.6rem;
+    border: 1px solid rgba(168, 141, 104, 0.32);
+    background-color: #19474c;
+    background-image:
+      radial-gradient(
+        circle at 92% 0%,
+        rgba(168, 141, 104, 0.48) 0%,
+        rgba(168, 141, 104, 0.12) 26%,
+        transparent 52%
+      ),
+      radial-gradient(circle at 4% 100%, rgba(27, 38, 74, 0.82) 0%, transparent 58%),
+      linear-gradient(140deg, #1b264a 0%, #19474c 50%, #123b40 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(242, 237, 226, 0.12),
+      0 22px 60px rgba(14, 34, 38, 0.2);
+  }
+
+  .qp-hero::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(168, 141, 104, 0.85), transparent);
+  }
+
+  .qp-hero-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(247, 244, 237, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(247, 244, 237, 0.045) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at 70% 30%, black, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 70% 30%, black, transparent 75%);
+  }
+
+  /* ---------- الحقول ---------- */
+
+  .qp-input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.95rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--qp-line-strong);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--foreground);
+    font-size: 0.9rem;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .qp-input::placeholder {
+    color: rgba(91, 109, 107, 0.75);
+  }
+
+  .qp-input:hover {
+    border-color: rgba(20, 48, 46, 0.26);
+  }
+
+  .qp-input:focus,
+  .qp-input:focus-visible {
+    outline: none;
+    border-color: var(--qp-gold);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(168, 141, 104, 0.16);
+  }
+
+  .qp-input[aria-invalid="true"] {
+    border-color: var(--qp-danger);
+    box-shadow: 0 0 0 4px var(--qp-danger-soft);
+  }
+
+  .qp-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  select.qp-input {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-inline-end: 2.4rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235b6d6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 0.85rem center;
+    cursor: pointer;
+  }
+
+  textarea.qp-input {
+    min-height: 6rem;
+    line-height: 1.8;
+    resize: vertical;
+  }
+
+  input[type="date"].qp-input,
+  input[type="datetime-local"].qp-input,
+  input[type="month"].qp-input {
+    direction: rtl;
+  }
+
+  input[type="range"].qp-range {
+    width: 100%;
+    accent-color: var(--qp-teal);
+    cursor: pointer;
+  }
+
+  /* ---------- عناصر ---------- */
+
+  .qp-meter {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: rgba(20, 48, 46, 0.08);
+    overflow: hidden;
+  }
+
+  .qp-meter > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #a88d68, #19474c);
+    transform-origin: right;
+    transition: width 0.8s var(--qp-ease);
+  }
+
+  .qp-skeleton {
+    border-radius: 0.9rem;
+    background: linear-gradient(
+      90deg,
+      rgba(20, 48, 46, 0.06) 0%,
+      rgba(20, 48, 46, 0.11) 40%,
+      rgba(20, 48, 46, 0.06) 80%
+    );
+    background-size: 200% 100%;
+    animation: qp-shimmer 1.4s ease-in-out infinite;
+  }
+
+  @keyframes qp-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+
+  .qp-page-in {
+    animation: qp-page-in 0.5s var(--qp-ease) both;
+  }
+
+  @keyframes qp-page-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .qp-scroll-x {
+    /* يجعل العناصر المطلقة (مثل caption.sr-only) تُقصّ داخل الحاوية بدل أن تمدّ الصفحة */
+    position: relative;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .qp-scroll-x::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .qp-scroll-x::-webkit-scrollbar-thumb {
+    background: rgba(20, 48, 46, 0.18);
+    border-radius: 999px;
+  }
+
+  .qp-tap {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .qp-tap:active {
+    transform: scale(0.97);
+  }
+
+  /* ---------- شريط التنقل السفلي (الجوال) ---------- */
+
+  .qp-dock {
+    position: fixed;
+    inset-inline: 0.75rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    z-index: 45;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 0.15rem;
+    padding: 0.35rem;
+    border-radius: 1.5rem;
+    color: rgba(242, 237, 226, 0.72);
+    background: linear-gradient(155deg, #1b264a 0%, #19474c 70%);
+    border: 1px solid rgba(168, 141, 104, 0.3);
+    box-shadow: 0 18px 40px rgba(14, 34, 38, 0.3);
+  }
+
+  .qp-dock a,
+  .qp-dock button {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-height: 3.35rem;
+    border-radius: 1.15rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+  }
+
+  .qp-dock [aria-current="page"],
+  .qp-dock [data-active="true"] {
+    color: #14202a;
+  }
+
+  .qp-mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    background: rgba(221, 229, 225, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--qp-line);
+    transition: transform 0.3s var(--qp-ease);
+  }
+
+  .qp-mobile-header[data-hidden="true"] {
+    transform: translateY(-100%);
+  }
+
+  /* ---------- المنصة ---------- */
+
+  .qp-podium-step {
+    border-radius: 1.1rem 1.1rem 0 0;
+    transform-origin: bottom;
+  }
+
+  /* ---------- الكانبان ---------- */
+
+  .qp-kanban {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(17rem, 1fr);
+    gap: 1rem;
+  }
+
+  /* ---------- الطباعة (التقارير) ---------- */
+
+  @media print {
+    .qp-sidebar,
+    .qp-dock,
+    .qp-mobile-header,
+    .qp-no-print,
+    [data-sonner-toaster] {
+      display: none !important;
+    }
+    .qp-main {
+      padding: 0 !important;
+    }
+    .qp-card {
+      box-shadow: none;
+      break-inside: avoid;
+    }
+    body {
+      background: #fff !important;
+    }
+  }
+
+  /* ---------- تقليل الحركة ---------- */
+
+  .qp-root[data-reduce-motion="true"] *,
+  .qp-root[data-reduce-motion="true"] *::before,
+  .qp-root[data-reduce-motion="true"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .qp-skeleton {
+      animation: none;
+    }
+    .qp-page-in {
+      animation: none;
+    }
+  }
+
+  /* ---------- الكثافة المضغوطة ---------- */
+
+  .qp-root[data-density="compact"] .qp-card {
+    border-radius: 1.1rem;
+  }
+
+  .qp-root[data-density="compact"] .qp-density-pad {
+    padding: 1rem !important;
+  }
+}

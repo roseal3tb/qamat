@@ -13,10 +13,37 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FeaturedRouteImport } from './routes/featured'
 import { Route as JoinRouteImport } from './routes/join'
+import { Route as PortalRouteImport } from './routes/portal'
 import { Route as ProgramsRouteImport } from './routes/programs'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as ImpactIndexRouteImport } from './routes/impact.index'
 import { Route as ImpactIdRouteImport } from './routes/impact.$id'
+import { Route as PortalIndexRouteImport } from './routes/portal/index'
+import { Route as PortalSplatRouteImport } from './routes/portal/$'
+import { Route as PortalAdminRouteImport } from './routes/portal/admin'
+import { Route as PortalForgotPasswordRouteImport } from './routes/portal/forgot-password'
+import { Route as PortalLabsRouteImport } from './routes/portal/labs'
+import { Route as PortalLeaderboardRouteImport } from './routes/portal/leaderboard'
+import { Route as PortalLoginRouteImport } from './routes/portal/login'
+import { Route as PortalNotificationsRouteImport } from './routes/portal/notifications'
+import { Route as PortalProfileRouteImport } from './routes/portal/profile'
+import { Route as PortalResetPasswordRouteImport } from './routes/portal/reset-password'
+import { Route as PortalSettingsRouteImport } from './routes/portal/settings'
+import { Route as PortalAdminIndexRouteImport } from './routes/portal/admin.index'
+import { Route as PortalAdminAnnouncementsRouteImport } from './routes/portal/admin.announcements'
+import { Route as PortalAdminDepartmentsRouteImport } from './routes/portal/admin.departments'
+import { Route as PortalAdminMembersRouteImport } from './routes/portal/admin.members'
+import { Route as PortalAdminRecognitionRouteImport } from './routes/portal/admin.recognition'
+import { Route as PortalAdminReportsRouteImport } from './routes/portal/admin.reports'
+import { Route as PortalAdminSettingsRouteImport } from './routes/portal/admin.settings'
+import { Route as PortalAdminTasksRouteImport } from './routes/portal/admin.tasks'
+import { Route as PortalCommunityIndexRouteImport } from './routes/portal/community.index'
+import { Route as PortalCommunityIdRouteImport } from './routes/portal/community.$id'
+import { Route as PortalRecognitionIndexRouteImport } from './routes/portal/recognition.index'
+import { Route as PortalRecognitionIdRouteImport } from './routes/portal/recognition.$id'
+import { Route as PortalTasksIndexRouteImport } from './routes/portal/tasks.index'
+import { Route as PortalTasksIdRouteImport } from './routes/portal/tasks.$id'
+import { Route as PortalCommunityDepartmentsIdRouteImport } from './routes/portal/community.departments.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,6 +63,11 @@ const FeaturedRoute = FeaturedRouteImport.update({
 const JoinRoute = JoinRouteImport.update({
   id: '/join',
   path: '/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortalRoute = PortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProgramsRoute = ProgramsRouteImport.update({
@@ -58,16 +90,175 @@ const ImpactIdRoute = ImpactIdRouteImport.update({
   path: '/impact/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortalIndexRoute = PortalIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalSplatRoute = PortalSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalAdminRoute = PortalAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalForgotPasswordRoute = PortalForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalLabsRoute = PortalLabsRouteImport.update({
+  id: '/labs',
+  path: '/labs',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalLeaderboardRoute = PortalLeaderboardRouteImport.update({
+  id: '/leaderboard',
+  path: '/leaderboard',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalLoginRoute = PortalLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalNotificationsRoute = PortalNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalProfileRoute = PortalProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalResetPasswordRoute = PortalResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalSettingsRoute = PortalSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalAdminIndexRoute = PortalAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalAdminRoute,
+} as any)
+const PortalAdminAnnouncementsRoute =
+  PortalAdminAnnouncementsRouteImport.update({
+    id: '/announcements',
+    path: '/announcements',
+    getParentRoute: () => PortalAdminRoute,
+  } as any)
+const PortalAdminDepartmentsRoute = PortalAdminDepartmentsRouteImport.update({
+  id: '/departments',
+  path: '/departments',
+  getParentRoute: () => PortalAdminRoute,
+} as any)
+const PortalAdminMembersRoute = PortalAdminMembersRouteImport.update({
+  id: '/members',
+  path: '/members',
+  getParentRoute: () => PortalAdminRoute,
+} as any)
+const PortalAdminRecognitionRoute = PortalAdminRecognitionRouteImport.update({
+  id: '/recognition',
+  path: '/recognition',
+  getParentRoute: () => PortalAdminRoute,
+} as any)
+const PortalAdminReportsRoute = PortalAdminReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => PortalAdminRoute,
+} as any)
+const PortalAdminSettingsRoute = PortalAdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => PortalAdminRoute,
+} as any)
+const PortalAdminTasksRoute = PortalAdminTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => PortalAdminRoute,
+} as any)
+const PortalCommunityIndexRoute = PortalCommunityIndexRouteImport.update({
+  id: '/community/',
+  path: '/community/',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalCommunityIdRoute = PortalCommunityIdRouteImport.update({
+  id: '/community/$id',
+  path: '/community/$id',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalRecognitionIndexRoute = PortalRecognitionIndexRouteImport.update({
+  id: '/recognition/',
+  path: '/recognition/',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalRecognitionIdRoute = PortalRecognitionIdRouteImport.update({
+  id: '/recognition/$id',
+  path: '/recognition/$id',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalTasksIndexRoute = PortalTasksIndexRouteImport.update({
+  id: '/tasks/',
+  path: '/tasks/',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalTasksIdRoute = PortalTasksIdRouteImport.update({
+  id: '/tasks/$id',
+  path: '/tasks/$id',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalCommunityDepartmentsIdRoute =
+  PortalCommunityDepartmentsIdRouteImport.update({
+    id: '/community/departments/$id',
+    path: '/community/departments/$id',
+    getParentRoute: () => PortalRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/featured': typeof FeaturedRoute
   '/join': typeof JoinRoute
+  '/portal': typeof PortalRouteWithChildren
   '/programs': typeof ProgramsRoute
   '/team': typeof TeamRoute
   '/impact/$id': typeof ImpactIdRoute
+  '/portal/$': typeof PortalSplatRoute
+  '/portal/admin': typeof PortalAdminRouteWithChildren
+  '/portal/forgot-password': typeof PortalForgotPasswordRoute
+  '/portal/labs': typeof PortalLabsRoute
+  '/portal/leaderboard': typeof PortalLeaderboardRoute
+  '/portal/login': typeof PortalLoginRoute
+  '/portal/notifications': typeof PortalNotificationsRoute
+  '/portal/profile': typeof PortalProfileRoute
+  '/portal/reset-password': typeof PortalResetPasswordRoute
+  '/portal/settings': typeof PortalSettingsRoute
   '/impact/': typeof ImpactIndexRoute
+  '/portal/': typeof PortalIndexRoute
+  '/portal/admin/announcements': typeof PortalAdminAnnouncementsRoute
+  '/portal/admin/departments': typeof PortalAdminDepartmentsRoute
+  '/portal/admin/members': typeof PortalAdminMembersRoute
+  '/portal/admin/recognition': typeof PortalAdminRecognitionRoute
+  '/portal/admin/reports': typeof PortalAdminReportsRoute
+  '/portal/admin/settings': typeof PortalAdminSettingsRoute
+  '/portal/admin/tasks': typeof PortalAdminTasksRoute
+  '/portal/community/$id': typeof PortalCommunityIdRoute
+  '/portal/recognition/$id': typeof PortalRecognitionIdRoute
+  '/portal/tasks/$id': typeof PortalTasksIdRoute
+  '/portal/admin/': typeof PortalAdminIndexRoute
+  '/portal/community/': typeof PortalCommunityIndexRoute
+  '/portal/recognition/': typeof PortalRecognitionIndexRoute
+  '/portal/tasks/': typeof PortalTasksIndexRoute
+  '/portal/community/departments/$id': typeof PortalCommunityDepartmentsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -77,7 +268,32 @@ export interface FileRoutesByTo {
   '/programs': typeof ProgramsRoute
   '/team': typeof TeamRoute
   '/impact/$id': typeof ImpactIdRoute
+  '/portal/$': typeof PortalSplatRoute
+  '/portal/forgot-password': typeof PortalForgotPasswordRoute
+  '/portal/labs': typeof PortalLabsRoute
+  '/portal/leaderboard': typeof PortalLeaderboardRoute
+  '/portal/login': typeof PortalLoginRoute
+  '/portal/notifications': typeof PortalNotificationsRoute
+  '/portal/profile': typeof PortalProfileRoute
+  '/portal/reset-password': typeof PortalResetPasswordRoute
+  '/portal/settings': typeof PortalSettingsRoute
   '/impact': typeof ImpactIndexRoute
+  '/portal': typeof PortalIndexRoute
+  '/portal/admin/announcements': typeof PortalAdminAnnouncementsRoute
+  '/portal/admin/departments': typeof PortalAdminDepartmentsRoute
+  '/portal/admin/members': typeof PortalAdminMembersRoute
+  '/portal/admin/recognition': typeof PortalAdminRecognitionRoute
+  '/portal/admin/reports': typeof PortalAdminReportsRoute
+  '/portal/admin/settings': typeof PortalAdminSettingsRoute
+  '/portal/admin/tasks': typeof PortalAdminTasksRoute
+  '/portal/community/$id': typeof PortalCommunityIdRoute
+  '/portal/recognition/$id': typeof PortalRecognitionIdRoute
+  '/portal/tasks/$id': typeof PortalTasksIdRoute
+  '/portal/admin': typeof PortalAdminIndexRoute
+  '/portal/community': typeof PortalCommunityIndexRoute
+  '/portal/recognition': typeof PortalRecognitionIndexRoute
+  '/portal/tasks': typeof PortalTasksIndexRoute
+  '/portal/community/departments/$id': typeof PortalCommunityDepartmentsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -85,10 +301,37 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/featured': typeof FeaturedRoute
   '/join': typeof JoinRoute
+  '/portal': typeof PortalRouteWithChildren
   '/programs': typeof ProgramsRoute
   '/team': typeof TeamRoute
   '/impact/$id': typeof ImpactIdRoute
+  '/portal/$': typeof PortalSplatRoute
+  '/portal/admin': typeof PortalAdminRouteWithChildren
+  '/portal/forgot-password': typeof PortalForgotPasswordRoute
+  '/portal/labs': typeof PortalLabsRoute
+  '/portal/leaderboard': typeof PortalLeaderboardRoute
+  '/portal/login': typeof PortalLoginRoute
+  '/portal/notifications': typeof PortalNotificationsRoute
+  '/portal/profile': typeof PortalProfileRoute
+  '/portal/reset-password': typeof PortalResetPasswordRoute
+  '/portal/settings': typeof PortalSettingsRoute
   '/impact/': typeof ImpactIndexRoute
+  '/portal/': typeof PortalIndexRoute
+  '/portal/admin/announcements': typeof PortalAdminAnnouncementsRoute
+  '/portal/admin/departments': typeof PortalAdminDepartmentsRoute
+  '/portal/admin/members': typeof PortalAdminMembersRoute
+  '/portal/admin/recognition': typeof PortalAdminRecognitionRoute
+  '/portal/admin/reports': typeof PortalAdminReportsRoute
+  '/portal/admin/settings': typeof PortalAdminSettingsRoute
+  '/portal/admin/tasks': typeof PortalAdminTasksRoute
+  '/portal/community/$id': typeof PortalCommunityIdRoute
+  '/portal/recognition/$id': typeof PortalRecognitionIdRoute
+  '/portal/tasks/$id': typeof PortalTasksIdRoute
+  '/portal/admin/': typeof PortalAdminIndexRoute
+  '/portal/community/': typeof PortalCommunityIndexRoute
+  '/portal/recognition/': typeof PortalRecognitionIndexRoute
+  '/portal/tasks/': typeof PortalTasksIndexRoute
+  '/portal/community/departments/$id': typeof PortalCommunityDepartmentsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -97,10 +340,37 @@ export interface FileRouteTypes {
     | '/contact'
     | '/featured'
     | '/join'
+    | '/portal'
     | '/programs'
     | '/team'
     | '/impact/$id'
+    | '/portal/$'
+    | '/portal/admin'
+    | '/portal/forgot-password'
+    | '/portal/labs'
+    | '/portal/leaderboard'
+    | '/portal/login'
+    | '/portal/notifications'
+    | '/portal/profile'
+    | '/portal/reset-password'
+    | '/portal/settings'
     | '/impact/'
+    | '/portal/'
+    | '/portal/admin/announcements'
+    | '/portal/admin/departments'
+    | '/portal/admin/members'
+    | '/portal/admin/recognition'
+    | '/portal/admin/reports'
+    | '/portal/admin/settings'
+    | '/portal/admin/tasks'
+    | '/portal/community/$id'
+    | '/portal/recognition/$id'
+    | '/portal/tasks/$id'
+    | '/portal/admin/'
+    | '/portal/community/'
+    | '/portal/recognition/'
+    | '/portal/tasks/'
+    | '/portal/community/departments/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -110,17 +380,69 @@ export interface FileRouteTypes {
     | '/programs'
     | '/team'
     | '/impact/$id'
+    | '/portal/$'
+    | '/portal/forgot-password'
+    | '/portal/labs'
+    | '/portal/leaderboard'
+    | '/portal/login'
+    | '/portal/notifications'
+    | '/portal/profile'
+    | '/portal/reset-password'
+    | '/portal/settings'
     | '/impact'
+    | '/portal'
+    | '/portal/admin/announcements'
+    | '/portal/admin/departments'
+    | '/portal/admin/members'
+    | '/portal/admin/recognition'
+    | '/portal/admin/reports'
+    | '/portal/admin/settings'
+    | '/portal/admin/tasks'
+    | '/portal/community/$id'
+    | '/portal/recognition/$id'
+    | '/portal/tasks/$id'
+    | '/portal/admin'
+    | '/portal/community'
+    | '/portal/recognition'
+    | '/portal/tasks'
+    | '/portal/community/departments/$id'
   id:
     | '__root__'
     | '/'
     | '/contact'
     | '/featured'
     | '/join'
+    | '/portal'
     | '/programs'
     | '/team'
     | '/impact/$id'
+    | '/portal/$'
+    | '/portal/admin'
+    | '/portal/forgot-password'
+    | '/portal/labs'
+    | '/portal/leaderboard'
+    | '/portal/login'
+    | '/portal/notifications'
+    | '/portal/profile'
+    | '/portal/reset-password'
+    | '/portal/settings'
     | '/impact/'
+    | '/portal/'
+    | '/portal/admin/announcements'
+    | '/portal/admin/departments'
+    | '/portal/admin/members'
+    | '/portal/admin/recognition'
+    | '/portal/admin/reports'
+    | '/portal/admin/settings'
+    | '/portal/admin/tasks'
+    | '/portal/community/$id'
+    | '/portal/recognition/$id'
+    | '/portal/tasks/$id'
+    | '/portal/admin/'
+    | '/portal/community/'
+    | '/portal/recognition/'
+    | '/portal/tasks/'
+    | '/portal/community/departments/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -128,6 +450,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FeaturedRoute: typeof FeaturedRoute
   JoinRoute: typeof JoinRoute
+  PortalRoute: typeof PortalRouteWithChildren
   ProgramsRoute: typeof ProgramsRoute
   TeamRoute: typeof TeamRoute
   ImpactIdRoute: typeof ImpactIdRoute
@@ -164,6 +487,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JoinRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portal': {
+      id: '/portal'
+      path: '/portal'
+      fullPath: '/portal'
+      preLoaderRoute: typeof PortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/programs': {
       id: '/programs'
       path: '/programs'
@@ -192,14 +522,268 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImpactIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portal/': {
+      id: '/portal/'
+      path: '/'
+      fullPath: '/portal/'
+      preLoaderRoute: typeof PortalIndexRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/$': {
+      id: '/portal/$'
+      path: '/$'
+      fullPath: '/portal/$'
+      preLoaderRoute: typeof PortalSplatRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/admin': {
+      id: '/portal/admin'
+      path: '/admin'
+      fullPath: '/portal/admin'
+      preLoaderRoute: typeof PortalAdminRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/forgot-password': {
+      id: '/portal/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/portal/forgot-password'
+      preLoaderRoute: typeof PortalForgotPasswordRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/labs': {
+      id: '/portal/labs'
+      path: '/labs'
+      fullPath: '/portal/labs'
+      preLoaderRoute: typeof PortalLabsRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/leaderboard': {
+      id: '/portal/leaderboard'
+      path: '/leaderboard'
+      fullPath: '/portal/leaderboard'
+      preLoaderRoute: typeof PortalLeaderboardRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/login': {
+      id: '/portal/login'
+      path: '/login'
+      fullPath: '/portal/login'
+      preLoaderRoute: typeof PortalLoginRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/notifications': {
+      id: '/portal/notifications'
+      path: '/notifications'
+      fullPath: '/portal/notifications'
+      preLoaderRoute: typeof PortalNotificationsRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/profile': {
+      id: '/portal/profile'
+      path: '/profile'
+      fullPath: '/portal/profile'
+      preLoaderRoute: typeof PortalProfileRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/reset-password': {
+      id: '/portal/reset-password'
+      path: '/reset-password'
+      fullPath: '/portal/reset-password'
+      preLoaderRoute: typeof PortalResetPasswordRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/settings': {
+      id: '/portal/settings'
+      path: '/settings'
+      fullPath: '/portal/settings'
+      preLoaderRoute: typeof PortalSettingsRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/admin/': {
+      id: '/portal/admin/'
+      path: '/'
+      fullPath: '/portal/admin/'
+      preLoaderRoute: typeof PortalAdminIndexRouteImport
+      parentRoute: typeof PortalAdminRoute
+    }
+    '/portal/admin/announcements': {
+      id: '/portal/admin/announcements'
+      path: '/announcements'
+      fullPath: '/portal/admin/announcements'
+      preLoaderRoute: typeof PortalAdminAnnouncementsRouteImport
+      parentRoute: typeof PortalAdminRoute
+    }
+    '/portal/admin/departments': {
+      id: '/portal/admin/departments'
+      path: '/departments'
+      fullPath: '/portal/admin/departments'
+      preLoaderRoute: typeof PortalAdminDepartmentsRouteImport
+      parentRoute: typeof PortalAdminRoute
+    }
+    '/portal/admin/members': {
+      id: '/portal/admin/members'
+      path: '/members'
+      fullPath: '/portal/admin/members'
+      preLoaderRoute: typeof PortalAdminMembersRouteImport
+      parentRoute: typeof PortalAdminRoute
+    }
+    '/portal/admin/recognition': {
+      id: '/portal/admin/recognition'
+      path: '/recognition'
+      fullPath: '/portal/admin/recognition'
+      preLoaderRoute: typeof PortalAdminRecognitionRouteImport
+      parentRoute: typeof PortalAdminRoute
+    }
+    '/portal/admin/reports': {
+      id: '/portal/admin/reports'
+      path: '/reports'
+      fullPath: '/portal/admin/reports'
+      preLoaderRoute: typeof PortalAdminReportsRouteImport
+      parentRoute: typeof PortalAdminRoute
+    }
+    '/portal/admin/settings': {
+      id: '/portal/admin/settings'
+      path: '/settings'
+      fullPath: '/portal/admin/settings'
+      preLoaderRoute: typeof PortalAdminSettingsRouteImport
+      parentRoute: typeof PortalAdminRoute
+    }
+    '/portal/admin/tasks': {
+      id: '/portal/admin/tasks'
+      path: '/tasks'
+      fullPath: '/portal/admin/tasks'
+      preLoaderRoute: typeof PortalAdminTasksRouteImport
+      parentRoute: typeof PortalAdminRoute
+    }
+    '/portal/community/': {
+      id: '/portal/community/'
+      path: '/community'
+      fullPath: '/portal/community/'
+      preLoaderRoute: typeof PortalCommunityIndexRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/community/$id': {
+      id: '/portal/community/$id'
+      path: '/community/$id'
+      fullPath: '/portal/community/$id'
+      preLoaderRoute: typeof PortalCommunityIdRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/recognition/': {
+      id: '/portal/recognition/'
+      path: '/recognition'
+      fullPath: '/portal/recognition/'
+      preLoaderRoute: typeof PortalRecognitionIndexRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/recognition/$id': {
+      id: '/portal/recognition/$id'
+      path: '/recognition/$id'
+      fullPath: '/portal/recognition/$id'
+      preLoaderRoute: typeof PortalRecognitionIdRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/tasks/': {
+      id: '/portal/tasks/'
+      path: '/tasks'
+      fullPath: '/portal/tasks/'
+      preLoaderRoute: typeof PortalTasksIndexRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/tasks/$id': {
+      id: '/portal/tasks/$id'
+      path: '/tasks/$id'
+      fullPath: '/portal/tasks/$id'
+      preLoaderRoute: typeof PortalTasksIdRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/community/departments/$id': {
+      id: '/portal/community/departments/$id'
+      path: '/community/departments/$id'
+      fullPath: '/portal/community/departments/$id'
+      preLoaderRoute: typeof PortalCommunityDepartmentsIdRouteImport
+      parentRoute: typeof PortalRoute
+    }
   }
 }
+
+interface PortalAdminRouteChildren {
+  PortalAdminAnnouncementsRoute: typeof PortalAdminAnnouncementsRoute
+  PortalAdminDepartmentsRoute: typeof PortalAdminDepartmentsRoute
+  PortalAdminMembersRoute: typeof PortalAdminMembersRoute
+  PortalAdminRecognitionRoute: typeof PortalAdminRecognitionRoute
+  PortalAdminReportsRoute: typeof PortalAdminReportsRoute
+  PortalAdminSettingsRoute: typeof PortalAdminSettingsRoute
+  PortalAdminTasksRoute: typeof PortalAdminTasksRoute
+  PortalAdminIndexRoute: typeof PortalAdminIndexRoute
+}
+
+const PortalAdminRouteChildren: PortalAdminRouteChildren = {
+  PortalAdminAnnouncementsRoute: PortalAdminAnnouncementsRoute,
+  PortalAdminDepartmentsRoute: PortalAdminDepartmentsRoute,
+  PortalAdminMembersRoute: PortalAdminMembersRoute,
+  PortalAdminRecognitionRoute: PortalAdminRecognitionRoute,
+  PortalAdminReportsRoute: PortalAdminReportsRoute,
+  PortalAdminSettingsRoute: PortalAdminSettingsRoute,
+  PortalAdminTasksRoute: PortalAdminTasksRoute,
+  PortalAdminIndexRoute: PortalAdminIndexRoute,
+}
+
+const PortalAdminRouteWithChildren = PortalAdminRoute._addFileChildren(
+  PortalAdminRouteChildren,
+)
+
+interface PortalRouteChildren {
+  PortalSplatRoute: typeof PortalSplatRoute
+  PortalAdminRoute: typeof PortalAdminRouteWithChildren
+  PortalForgotPasswordRoute: typeof PortalForgotPasswordRoute
+  PortalLabsRoute: typeof PortalLabsRoute
+  PortalLeaderboardRoute: typeof PortalLeaderboardRoute
+  PortalLoginRoute: typeof PortalLoginRoute
+  PortalNotificationsRoute: typeof PortalNotificationsRoute
+  PortalProfileRoute: typeof PortalProfileRoute
+  PortalResetPasswordRoute: typeof PortalResetPasswordRoute
+  PortalSettingsRoute: typeof PortalSettingsRoute
+  PortalIndexRoute: typeof PortalIndexRoute
+  PortalCommunityIdRoute: typeof PortalCommunityIdRoute
+  PortalRecognitionIdRoute: typeof PortalRecognitionIdRoute
+  PortalTasksIdRoute: typeof PortalTasksIdRoute
+  PortalCommunityIndexRoute: typeof PortalCommunityIndexRoute
+  PortalRecognitionIndexRoute: typeof PortalRecognitionIndexRoute
+  PortalTasksIndexRoute: typeof PortalTasksIndexRoute
+  PortalCommunityDepartmentsIdRoute: typeof PortalCommunityDepartmentsIdRoute
+}
+
+const PortalRouteChildren: PortalRouteChildren = {
+  PortalSplatRoute: PortalSplatRoute,
+  PortalAdminRoute: PortalAdminRouteWithChildren,
+  PortalForgotPasswordRoute: PortalForgotPasswordRoute,
+  PortalLabsRoute: PortalLabsRoute,
+  PortalLeaderboardRoute: PortalLeaderboardRoute,
+  PortalLoginRoute: PortalLoginRoute,
+  PortalNotificationsRoute: PortalNotificationsRoute,
+  PortalProfileRoute: PortalProfileRoute,
+  PortalResetPasswordRoute: PortalResetPasswordRoute,
+  PortalSettingsRoute: PortalSettingsRoute,
+  PortalIndexRoute: PortalIndexRoute,
+  PortalCommunityIdRoute: PortalCommunityIdRoute,
+  PortalRecognitionIdRoute: PortalRecognitionIdRoute,
+  PortalTasksIdRoute: PortalTasksIdRoute,
+  PortalCommunityIndexRoute: PortalCommunityIndexRoute,
+  PortalRecognitionIndexRoute: PortalRecognitionIndexRoute,
+  PortalTasksIndexRoute: PortalTasksIndexRoute,
+  PortalCommunityDepartmentsIdRoute: PortalCommunityDepartmentsIdRoute,
+}
+
+const PortalRouteWithChildren =
+  PortalRoute._addFileChildren(PortalRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactRoute: ContactRoute,
   FeaturedRoute: FeaturedRoute,
   JoinRoute: JoinRoute,
+  PortalRoute: PortalRouteWithChildren,
   ProgramsRoute: ProgramsRoute,
   TeamRoute: TeamRoute,
   ImpactIdRoute: ImpactIdRoute,

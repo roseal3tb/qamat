@@ -1,6 +1,6 @@
 import { brand, navLinks } from "@/data/qamatData";
 import { Link, useLocation } from "@tanstack/react-router";
-import { X as CloseIcon, Menu } from "lucide-react";
+import { X as CloseIcon, Menu, UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
 
 /** يحوّل رابط المرساة إلى رابط مطلق عندما لا نكون في الصفحة الرئيسية */
@@ -55,7 +55,7 @@ export function Navbar() {
                   {isRoute ? (
                     <Link
                       to={l.href}
-                      className={`rounded-full px-4 py-2 text-sm transition-colors duration-300 hover:bg-muted hover:text-primary ${
+                      className={`rounded-full px-4 py-2 text-sm transition-colors lg:max-xl:px-3 duration-300 hover:bg-muted hover:text-primary ${
                         active ? "text-primary font-medium" : "text-muted-foreground"
                       }`}
                     >
@@ -64,7 +64,7 @@ export function Navbar() {
                   ) : (
                     <a
                       href={resolveHref(l.href, isHome)}
-                      className="rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors duration-300 hover:bg-muted hover:text-primary"
+                      className="rounded-full px-4 py-2 text-sm text-muted-foreground lg:max-xl:px-3 transition-colors duration-300 hover:bg-muted hover:text-primary"
                     >
                       {l.label}
                     </a>
@@ -74,8 +74,16 @@ export function Navbar() {
             })}
           </ul>
 
-          {/* زر الانضمام + زر القائمة */}
+          {/* بوابة الأعضاء + زر الانضمام + زر القائمة */}
           <div className="flex shrink-0 items-center gap-2">
+            <Link
+              to="/portal"
+              title="بوابة الأعضاء"
+              className="hidden items-center gap-2 rounded-full border border-primary/20 px-4 py-2.5 text-sm font-medium whitespace-nowrap text-primary transition-all duration-300 hover:border-accent hover:bg-card md:inline-flex lg:max-xl:px-3"
+            >
+              <UserRound aria-hidden className="size-4" />
+              <span className="lg:max-xl:sr-only">بوابة الأعضاء</span>
+            </Link>
             <a
               href={isHome ? "#cta" : "/#cta"}
               className="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all duration-300 hover:brightness-110 sm:inline-flex"
@@ -123,6 +131,14 @@ export function Navbar() {
                 );
               })}
             </ul>
+
+            <Link
+              to="/portal"
+              className="mt-2 flex items-center justify-center gap-2 rounded-full border border-primary/20 px-5 py-3 text-center text-sm font-medium text-primary md:hidden"
+            >
+              <UserRound aria-hidden className="size-4" />
+              بوابة الأعضاء
+            </Link>
 
             <a
               href={isHome ? "#cta" : "/#cta"}
